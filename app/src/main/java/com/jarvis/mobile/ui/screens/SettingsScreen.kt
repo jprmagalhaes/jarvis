@@ -51,6 +51,8 @@ fun SettingsScreen() {
     val localOnly by s.localOnly.collectAsState(initial = true)
     val voiceIn by s.voiceInput.collectAsState(initial = true)
     val voiceOut by s.voiceOutput.collectAsState(initial = true)
+    val voiceLanguage by s.voiceLanguage.collectAsState(initial = "pt-PT")
+    val voiceProfile by s.voiceProfile.collectAsState(initial = "FEMININE")
     val overlay by s.overlayEnabled.collectAsState(initial = false)
     val autoApprove by s.autoApproveMedium.collectAsState(initial = false)
     val pauseOnTouch by s.pauseOnUserTouch.collectAsState(initial = true)
@@ -151,7 +153,7 @@ fun SettingsScreen() {
                 }
             }
             Text(
-                "One-way channel: when a task finishes (or fails), JARVIS posts the result to one of your Discord channels. Create an application at discord.com/developers, add a bot, copy its token, and invite it to your server with the \"bot\" scope. Inbound commands stay on Telegram.",
+                "One-way channel: when a task finishes (or fails), Mafalda AI posts the result to one of your Discord channels. Create an application at discord.com/developers, add a bot, copy its token, and invite it to your server with the \"bot\" scope. Inbound commands stay on Telegram.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -245,6 +247,31 @@ fun SettingsScreen() {
         SectionCard("Voice") {
             SettingToggle("Voice input (push-to-talk mic)", voiceIn) { v -> scope.launch { s.setVoiceInput(v) } }
             SettingToggle("Speak status updates", voiceOut) { v -> scope.launch { s.setVoiceOutput(v) } }
+            Text("Language", style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("pt-PT" to "Português", "en-US" to "English").forEach { (tag, label) ->
+                    FilterChip(
+                        selected = voiceLanguage == tag,
+                        onClick = { scope.launch { s.setVoiceLanguage(tag) } },
+                        label = { Text(label) },
+                    )
+                }
+            }
+            Text("Voice", style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("FEMININE" to "Feminine", "SYSTEM" to "System default").forEach { (profile, label) ->
+                    FilterChip(
+                        selected = voiceProfile == profile,
+                        onClick = { scope.launch { s.setVoiceProfile(profile) } },
+                        label = { Text(label) },
+                    )
+                }
+            }
+            Text(
+                "Feminine selects the best matching voice installed by your Android speech engine; availability depends on the device.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
 
         SectionCard("Automation & safety") {
@@ -288,7 +315,7 @@ fun SettingsScreen() {
         SectionCard("Floating bubble") {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.weight(1f)) {
-                    Text("Show Jarvis bubble over other apps", style = MaterialTheme.typography.titleMedium)
+                    Text("Show Mafalda bubble over other apps", style = MaterialTheme.typography.titleMedium)
                     if (!android.provider.Settings.canDrawOverlays(context)) {
                         Text("Needs the \"Display over other apps\" permission.", style = MaterialTheme.typography.bodyMedium)
                     }

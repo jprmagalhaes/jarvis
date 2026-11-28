@@ -7,18 +7,32 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import com.jarvis.mobile.util.Logx
+import com.jarvis.mobile.data.settings.SettingsRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 /**
  * Local voice input via Android SpeechRecognizer.
  * Requests the on-device recognizer where available (EXTRA_PREFER_OFFLINE);
  * falls back to whatever the device provides and reports honestly.
  */
-class SpeechInput(private val context: Context) {
+class SpeechInput(private val context: Context, settings: SettingsRepository? = null) {
+
+    @Volatile private var languageTag = "pt-PT"
+
+    init {
+        if (settings != null) {
+            CoroutineScope(Dispatchers.Default).launch {
+                settings.voiceLanguage.collect { languageTag = VoiceSelection.normalizedLanguageTag(it) }
+            }
+        }
+    }
 
     sealed class VoiceEvent {
         data class Partial(val text: String) : VoiceEvent()
@@ -52,6 +66,8 @@ class SpeechInput(private val context: Context) {
         recognizer = sr
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, languageTag)
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)

@@ -58,7 +58,7 @@ private val CATALOG = listOf(
     CatalogEntry("HOME", "Go Home", "System Home"),
     CatalogEntry("RECENTS", "Recents", "Open the recents overview"),
     CatalogEntry("WAIT", "Wait", "Give a screen time to load"),
-    CatalogEntry("NOTIFY", "Notification", "Show a JARVIS notification as a checkpoint"),
+    CatalogEntry("NOTIFY", "Notification", "Show a Mafalda AI notification as a checkpoint"),
 )
 
 internal data class AppEntry(val label: String, val pkg: String)

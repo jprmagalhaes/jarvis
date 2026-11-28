@@ -24,21 +24,21 @@ fun AboutScreen() {
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("JARVIS", style = MaterialTheme.typography.displaySmall)
+        Text("Mafalda AI", style = MaterialTheme.typography.displaySmall)
         Text("A local-first AI agent that operates your Android phone. Version 1.0.0", style = MaterialTheme.typography.bodyLarge)
 
         Text("Privacy", style = MaterialTheme.typography.titleLarge)
         Text(
-            "JARVIS is designed local-first. Screen understanding, planning and speech run on this device. " +
+            "Mafalda AI is designed local-first. Screen understanding, planning and speech run on this device. " +
                 "Nothing is uploaded by default: no telemetry, no analytics, no silent screenshots, no microphone streaming. " +
-                "The only network traffic JARVIS makes is: (1) downloading the open model file you choose, and (2) optional remote " +
+                "The only network traffic Mafalda AI makes is: (1) downloading the open model file you choose, and (2) optional remote " +
                 "inference if you explicitly turn LOCAL ONLY off and configure a provider.",
             style = MaterialTheme.typography.bodyMedium,
         )
 
         Text("Security", style = MaterialTheme.typography.titleLarge)
         Text(
-            "JARVIS is a privileged app and treats that as a responsibility: risk-classified actions with confirmation for anything " +
+            "Mafalda AI is a privileged app and treats that as a responsibility: risk-classified actions with confirmation for anything " +
                 "medium or high risk, password and OTP field protection, screen-content injection defenses, an audit log of sensitive " +
                 "actions, and an always-available STOP control. Secrets (if any) are stored in the Android Keystore-backed vault.",
             style = MaterialTheme.typography.bodyMedium,

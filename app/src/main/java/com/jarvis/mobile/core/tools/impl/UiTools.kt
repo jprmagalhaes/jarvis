@@ -87,7 +87,7 @@ class TapTool : Tool(
                     )
                 } else ToolResult.fail("Could not dispatch tap gesture at ($cx,$cy).")
             }
-        if (el.isPassword) return ToolResult.blocked("Target is a protected password field - JARVIS will not interact with it.", "password-policy")
+        if (el.isPassword) return ToolResult.blocked("Target is a protected password field - Mafalda AI will not interact with it.", "password-policy")
         val node = svc.resolveNode(el) ?: run {
             // Coordinate fallback (controlled, verified): bounds are still current from `fresh`.
             val ok = svc.tapAt(el.centerX, el.centerY)

@@ -89,7 +89,7 @@ class RemoteOpenAiProvider(
             // OpenRouter asks clients to identify themselves (free-tier friendly).
             if (baseUrl.contains("openrouter.ai")) {
                 conn.setRequestProperty("HTTP-Referer", "https://jarvis.local")
-                conn.setRequestProperty("X-Title", "JARVIS")
+                conn.setRequestProperty("X-Title", "Mafalda AI")
             }
             conn.outputStream.use { it.write(body.toString().toByteArray()) }
             val code = conn.responseCode

@@ -190,7 +190,7 @@ object SkillRecorder {
             return
         }
         if (runCatching { src.isPassword }.getOrDefault(false)) {
-            warn("Skipped a password field - JARVIS never records passwords. Add the text action in the builder.")
+            warn("Skipped a password field - Mafalda AI never records passwords. Add the text action in the builder.")
             return
         }
         val metrics = MetricsHolder.get()
@@ -216,7 +216,7 @@ object SkillRecorder {
             return
         }
         if (runCatching { src.isPassword }.getOrDefault(false)) {
-            warn("Skipped a password field - JARVIS never records passwords. Add the text action in the builder.")
+            warn("Skipped a password field - Mafalda AI never records passwords. Add the text action in the builder.")
             return
         }
         val value = texts?.joinToString("")?.takeIf { it.isNotBlank() } ?: return

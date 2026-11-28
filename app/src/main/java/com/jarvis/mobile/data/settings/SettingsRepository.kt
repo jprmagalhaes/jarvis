@@ -22,6 +22,8 @@ class SettingsRepository(private val context: Context) {
         val LOCAL_ONLY = booleanPreferencesKey("local_only")
         val VOICE_INPUT = booleanPreferencesKey("voice_input")
         val VOICE_OUTPUT = booleanPreferencesKey("voice_output")
+        val VOICE_LANGUAGE = stringPreferencesKey("voice_language")
+        val VOICE_PROFILE = stringPreferencesKey("voice_profile")
         val OVERLAY_ENABLED = booleanPreferencesKey("overlay_enabled")
         val AUTO_APPROVE_MEDIUM = booleanPreferencesKey("auto_approve_medium")
         val MEMORY_ENABLED = booleanPreferencesKey("memory_enabled")
@@ -50,6 +52,8 @@ class SettingsRepository(private val context: Context) {
     val localOnly: Flow<Boolean> = d.map { it[Keys.LOCAL_ONLY] ?: true }
     val voiceInput: Flow<Boolean> = d.map { it[Keys.VOICE_INPUT] ?: true }
     val voiceOutput: Flow<Boolean> = d.map { it[Keys.VOICE_OUTPUT] ?: true }
+    val voiceLanguage: Flow<String> = d.map { it[Keys.VOICE_LANGUAGE] ?: "pt-PT" }
+    val voiceProfile: Flow<String> = d.map { it[Keys.VOICE_PROFILE] ?: "FEMININE" }
     val overlayEnabled: Flow<Boolean> = d.map { it[Keys.OVERLAY_ENABLED] ?: false }
     val autoApproveMedium: Flow<Boolean> = d.map { it[Keys.AUTO_APPROVE_MEDIUM] ?: false }
     val memoryEnabled: Flow<Boolean> = d.map { it[Keys.MEMORY_ENABLED] ?: true }
@@ -111,6 +115,8 @@ class SettingsRepository(private val context: Context) {
     suspend fun setLocalOnly(v: Boolean) = set(Keys.LOCAL_ONLY, v)
     suspend fun setVoiceInput(v: Boolean) = set(Keys.VOICE_INPUT, v)
     suspend fun setVoiceOutput(v: Boolean) = set(Keys.VOICE_OUTPUT, v)
+    suspend fun setVoiceLanguage(v: String) = set(Keys.VOICE_LANGUAGE, v)
+    suspend fun setVoiceProfile(v: String) = set(Keys.VOICE_PROFILE, v)
     suspend fun setOverlayEnabled(v: Boolean) = set(Keys.OVERLAY_ENABLED, v)
     suspend fun setAutoApproveMedium(v: Boolean) = set(Keys.AUTO_APPROVE_MEDIUM, v)
     suspend fun setMemoryEnabled(v: Boolean) = set(Keys.MEMORY_ENABLED, v)

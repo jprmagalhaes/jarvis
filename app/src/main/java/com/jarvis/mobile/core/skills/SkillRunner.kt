@@ -252,7 +252,7 @@ object JarvisAppNotify {
         runCatching {
             val nm = ctx.getSystemService(android.app.NotificationManager::class.java) ?: return
             val n = android.app.Notification.Builder(ctx, JarvisAppChannels.AGENT)
-                .setContentTitle("JARVIS skill")
+                .setContentTitle("Mafalda AI skill")
                 .setContentText(message.take(120))
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setAutoCancel(true)

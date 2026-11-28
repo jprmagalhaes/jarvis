@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- JARVIS v2.0 launcher background: deep-space diagonal gradient into sentinel teal. -->
+<!-- Mafalda AI launcher background: plum-to-coral independent brand palette. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <gradient
         android:type="linear"
         android:angle="315"
-        android:startColor="#0A1220"
-        android:centerColor="#0B2028"
-        android:endColor="#0E3B33" />
+        android:startColor="#1D1028"
+        android:centerColor="#3B183D"
+        android:endColor="#6E294C" />
 </shape>

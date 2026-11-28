@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [main]
+    branches: [main, mafalda-ai]
   pull_request:
   workflow_dispatch:
 
@@ -37,11 +37,18 @@ jobs:
       - name: Build minified release (CI gate)
         run: ./gradlew assembleRelease --no-daemon --stacktrace
 
+      - name: Prepare verifiable debug APK
+        run: |
+          cp app/build/outputs/apk/debug/*.apk mafalda-ai-debug.apk
+          sha256sum mafalda-ai-debug.apk > mafalda-ai-debug.apk.sha256
+
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: jarvis-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: mafalda-ai-debug-apk
+          path: |
+            mafalda-ai-debug.apk
+            mafalda-ai-debug.apk.sha256
 
       - name: Upload test results
         if: always()
@@ -60,4 +67,4 @@ jobs:
         run: |
           curl -s -X POST "https://api.telegram.org/bot${BOT}/sendMessage" \
             -d chat_id="${CHAT}" \
-            -d text="⚠️ JARVIS CI build FAILED on ${{ github.sha }} — check https://github.com/ansaribilal14/jarvis/actions"
+            -d text="⚠️ Mafalda AI CI build FAILED on ${{ github.sha }} — check https://github.com/${GITHUB_REPOSITORY}/actions"

@@ -136,7 +136,7 @@ object GrillMeEngine {
             kotlinx.serialization.serializer<List<SkillStep>>(), st.steps,
         )
         val qaText = st.qa.joinToString("\n") { "Q: ${it.q}\nA: ${it.a}" }
-        val system = "You are JARVIS's requirements interviewer (/grill-me). You interrogate the user " +
+        val system = "You are Mafalda AI's requirements interviewer (/grill-me). You interrogate the user " +
             "ONE question at a time about a recorded phone automation so the final skill is unambiguous. " +
             "Ask about things that change how the skill must run: which app/screen it assumes, what varies per run, " +
             "dynamic vs fixed text, failure behavior, and dangerous actions needing confirmation. " +

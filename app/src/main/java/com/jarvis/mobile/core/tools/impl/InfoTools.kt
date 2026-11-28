@@ -31,7 +31,7 @@ class ReadNotificationsTool : Tool(
         if (!cache.hasListenerAccess()) {
             return ToolResult(
                 com.jarvis.mobile.core.tools.ToolStatus.REQUIRES_CONFIRMATION,
-                "Notification access is not enabled. Enable \"JARVIS\" in Settings → Notification access, then ask again.",
+                "Notification access is not enabled. Enable \"Mafalda AI\" in Settings → Notification access, then ask again.",
                 Verification.COULD_NOT_VERIFY,
                 recoveryHint = "open-notification-listener-settings",
             )
@@ -295,7 +295,7 @@ class ShareFileTool : Tool(
 }
 
 class ListAppsTool : Tool(
-    ToolSpec("list_apps", "List installed apps (names JARVIS can open).", emptyList(), com.jarvis.mobile.core.tools.Risk.LOW),
+    ToolSpec("list_apps", "List installed apps (names Mafalda AI can open).", emptyList(), com.jarvis.mobile.core.tools.Risk.LOW),
 ) {
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         val apps = AppResolve.launchables(JarvisApp.instance)

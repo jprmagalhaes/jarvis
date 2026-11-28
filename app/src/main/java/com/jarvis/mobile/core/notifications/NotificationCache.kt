@@ -74,7 +74,7 @@ class NotificationCache {
         )
         val notif = NotificationCompat.Builder(context, JarvisApp.CH_ALERTS)
             .setSmallIcon(com.jarvis.mobile.R.drawable.ic_tile_orb)
-            .setContentTitle("JARVIS needs confirmation")
+            .setContentTitle("Mafalda AI needs confirmation")
             .setContentText("${req.what} → ${req.target}")
             .setStyle(NotificationCompat.BigTextStyle().bigText("${req.what}\nTarget: ${req.target}\n${req.details}\n\n${req.why}"))
             .setContentIntent(contentPi)

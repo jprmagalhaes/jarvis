@@ -12,11 +12,13 @@ android {
     ndkVersion = "27.0.12077973"
 
     defaultConfig {
-        applicationId = "com.jarvis.mobile"
+        // Independent Android identity. The Kotlin namespace intentionally remains
+        // com.jarvis.mobile because JNI exports are bound to that class path.
+        applicationId = "io.github.jprmagalhaes.mafalda"
         minSdk = 29
         targetSdk = 34
-        versionCode = 18
-        versionName = "2.3.0"
+        versionCode = 10000
+        versionName = "1.0.0"
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
@@ -29,9 +31,9 @@ android {
 
     signingConfigs {
         create("release") {
-            val ksFile = System.getenv("JARVIS_KS_FILE") ?: ""
-            val ksPass = System.getenv("JARVIS_KS_PASS") ?: ""
-            val alias = System.getenv("JARVIS_KS_ALIAS") ?: ""
+            val ksFile = System.getenv("MAFALDA_KS_FILE") ?: ""
+            val ksPass = System.getenv("MAFALDA_KS_PASS") ?: ""
+            val alias = System.getenv("MAFALDA_KS_ALIAS") ?: ""
             if (ksFile.isNotBlank()) {
                 storeFile = file(ksFile)
                 storePassword = ksPass
@@ -46,7 +48,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = if (System.getenv("JARVIS_KS_FILE") != null) {
+            signingConfig = if (System.getenv("MAFALDA_KS_FILE") != null) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")

@@ -11,7 +11,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 
 enum class Dest(val route: String, val label: String, val icon: ImageVector?) {
-    Home("home", "Jarvis", Icons.Filled.ChatBubble),
+    Home("home", "Mafalda", Icons.Filled.ChatBubble),
     Models("models", "Models", Icons.Filled.ModelTraining),
     History("history", "History", Icons.Filled.History),
     Memory("memory", "Memory", Icons.Filled.Memory),

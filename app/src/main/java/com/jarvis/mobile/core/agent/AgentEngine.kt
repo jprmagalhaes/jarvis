@@ -292,7 +292,7 @@ object AgentEngine {
                     append(result.detail)
                 }
                 if (result.status != ToolStatus.SUCCESS && result.recoveryHint == "open-notification-listener-settings") {
-                    append("\n(Settings > Apps > Special access > Notification access > JARVIS)")
+                    append("\n(Settings > Apps > Special access > Notification access > Mafalda AI)")
                 }
             }
             val ok = result.status == ToolStatus.SUCCESS
@@ -306,7 +306,7 @@ object AgentEngine {
             }
             event(if (ok) "Notifications read directly (no AI)" else "Could not read notifications", if (ok) "ok" else "err")
             c.memory.finishTask(taskId, if (ok) "COMPLETED" else "FAILED", response.take(300), 1)
-            c.memory.addChat("JARVIS", response, taskId)
+            c.memory.addChat("MAFALDA", response, taskId)
             c.voiceOutput.speak(response.take(180))
             ticker.cancel()
         }) {
@@ -986,7 +986,7 @@ object AgentEngine {
             else -> "COMPLETED"
         }
         c.memory.finishTask(taskId, status, honest.take(300), actionsUsed)
-        c.memory.addChat("JARVIS", honest, taskId)
+        c.memory.addChat("MAFALDA", honest, taskId)
         commit {
             it.copy(
                 status = if (status == "COMPLETED") AgentStatus.COMPLETED else if (status == "STOPPED") AgentStatus.STOPPED else AgentStatus.FAILED,

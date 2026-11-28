@@ -15,12 +15,14 @@ class VoiceOutput(context: Context, settings: SettingsRepository) {
     private var tts: TextToSpeech? = null
     private var ready = false
     private var enabled = true
+    @Volatile private var languageTag = "pt-PT"
+    @Volatile private var voiceProfile = "FEMININE"
 
     init {
         tts = TextToSpeech(context) { status ->
             ready = status == TextToSpeech.SUCCESS
             if (ready) {
-                runCatching { tts?.language = Locale.getDefault() }
+                applyVoice()
                 Logx.i("tts", "TTS ready (${tts?.defaultEngine})")
             } else {
                 Logx.w("tts", "TTS init failed: $status")
@@ -29,6 +31,39 @@ class VoiceOutput(context: Context, settings: SettingsRepository) {
         CoroutineScope(Dispatchers.Default).launch {
             settings.voiceOutput.collect { enabled = it }
         }
+        CoroutineScope(Dispatchers.Default).launch {
+            settings.voiceLanguage.collect {
+                languageTag = VoiceSelection.normalizedLanguageTag(it)
+                applyVoice()
+            }
+        }
+        CoroutineScope(Dispatchers.Default).launch {
+            settings.voiceProfile.collect {
+                voiceProfile = it
+                applyVoice()
+            }
+        }
+    }
+
+    private fun applyVoice() {
+        if (!ready) return
+        val engine = tts ?: return
+        val locale = Locale.forLanguageTag(languageTag)
+        runCatching {
+            engine.language = locale
+            if (voiceProfile == "FEMININE") {
+                val candidates = engine.voices.orEmpty().map { voice ->
+                    VoiceSelection.Candidate(
+                        name = voice.name,
+                        languageTag = voice.locale.toLanguageTag(),
+                        quality = voice.quality,
+                        networkRequired = voice.isNetworkConnectionRequired,
+                    )
+                }
+                val selectedName = VoiceSelection.selectFeminine(candidates, languageTag)
+                engine.voices?.firstOrNull { it.name == selectedName }?.let { engine.voice = it }
+            }
+        }.onFailure { Logx.w("tts", "Voice selection failed: ${it.message}") }
     }
 
     fun isReady(): Boolean = ready
@@ -36,7 +71,7 @@ class VoiceOutput(context: Context, settings: SettingsRepository) {
     fun speak(text: String) {
         if (!enabled || !ready) return
         val trimmed = text.take(220)
-        runCatching { tts?.speak(trimmed, TextToSpeech.QUEUE_ADD, null, "jarvis-${System.currentTimeMillis()}") }
+        runCatching { tts?.speak(trimmed, TextToSpeech.QUEUE_ADD, null, "mafalda-${System.currentTimeMillis()}") }
     }
 
     fun shutdown() {

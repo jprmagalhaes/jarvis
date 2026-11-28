@@ -56,13 +56,13 @@ fun MemoryScreen() {
                 )
             }
             Text(
-                "When off, JARVIS stores nothing about this conversation or tasks.",
+                "When off, Mafalda AI stores nothing about this conversation or tasks.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
 
-        SectionCard("Facts JARVIS remembers") {
+        SectionCard("Facts Mafalda AI remembers") {
             var key by remember { mutableStateOf("") }
             var value by remember { mutableStateOf("") }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {

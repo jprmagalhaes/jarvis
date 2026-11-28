@@ -82,7 +82,7 @@ fun HomeScreen(openTab: (String) -> Unit) {
     val loadedModelId = (loadState as? com.jarvis.mobile.core.model.ModelManager.LoadState.Loaded)?.modelId
         ?: (loadState as? com.jarvis.mobile.core.model.ModelManager.LoadState.Loading)?.modelId
 
-    val speech = remember { SpeechInput(context) }
+    val speech = remember { SpeechInput(context, container.settings) }
     val voiceEnabled by container.settings.voiceInput.collectAsState(initial = true)
     val apiMode by container.settings.apiMode.collectAsState(initial = false)
     val nimModel by container.settings.nimModel.collectAsState(initial = com.jarvis.mobile.core.model.CloudProviders.NIM_MODELS.first())
@@ -368,7 +368,7 @@ fun HomeScreen(openTab: (String) -> Unit) {
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it },
-                placeholder = { Text("Tell Jarvis what to do…") },
+                placeholder = { Text("Tell Mafalda what to do…") },
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(22.dp),
                 colors = OutlinedTextFieldDefaults.colors(

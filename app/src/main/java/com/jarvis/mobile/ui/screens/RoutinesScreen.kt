@@ -58,7 +58,7 @@ fun RoutinesScreen() {
     ) {
         Text("Routines", style = MaterialTheme.typography.headlineMedium)
         Text(
-            "Scheduled instructions JARVIS runs locally, e.g. every morning at 8. Routines can only use low-risk tools - anything sensitive is blocked and reported.",
+            "Scheduled instructions Mafalda AI runs locally, e.g. every morning at 8. Routines can only use low-risk tools - anything sensitive is blocked and reported.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -138,7 +138,7 @@ private fun RoutineEditor(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(name, { name = it }, label = { Text("Name") }, singleLine = true)
-                OutlinedTextField(instruction, { instruction = it }, label = { Text("Instruction for Jarvis") }, minLines = 2)
+                OutlinedTextField(instruction, { instruction = it }, label = { Text("Instruction for Mafalda") }, minLines = 2)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(
                         hour.toString(), { hour = it.toIntOrNull()?.coerceIn(0, 23) ?: hour },

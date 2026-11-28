@@ -54,11 +54,11 @@ fun HistoryScreen() {
     ) {
         Text("Task history", style = MaterialTheme.typography.headlineMedium)
         Text(
-            "Everything JARVIS did, stored only on this device.",
+            "Everything Mafalda AI did, stored only on this device.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        if (tasks.isEmpty()) EmptyState("No tasks yet. Ask Jarvis something from the home tab.")
+        if (tasks.isEmpty()) EmptyState("No tasks yet. Ask Mafalda something from the home tab.")
         tasks.forEach { t ->
             Surface(
                 shape = RoundedCornerShape(16.dp),

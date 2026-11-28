@@ -173,7 +173,7 @@ class ToggleDndTool : Tool(
             runCatching { JarvisApp.instance.startActivity(i) }
             return ToolResult(
                 com.jarvis.mobile.core.tools.ToolStatus.REQUIRES_CONFIRMATION,
-                "I need \"Do Not Disturb access\" once - grant it to JARVIS in the screen I opened, then ask again.",
+                "I need \"Do Not Disturb access\" once - grant it to Mafalda AI in the screen I opened, then ask again.",
                 Verification.COULD_NOT_VERIFY,
                 recoveryHint = "grant-dnd-access",
             )

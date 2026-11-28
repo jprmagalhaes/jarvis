@@ -54,7 +54,7 @@ fun DoctorScreen() {
         listOf(
             "Accessibility service" to run {
                 if (JarvisAccessibilityService.isReady) CheckState.Ok
-                else CheckState.Fix("Enable JARVIS in system accessibility settings - required for all phone control")
+                else CheckState.Fix("Enable Mafalda AI in system accessibility settings - required for all phone control")
             },
             "Local model" to run {
                 val active = container.modelManager.llama.activeModel
@@ -95,7 +95,7 @@ fun DoctorScreen() {
             },
             "Notification access" to run {
                 if (JarvisApp.instance.container.notificationCache.hasListenerAccess()) CheckState.Ok
-                else CheckState.Fix("Enable JARVIS in Settings → Notification access")
+                else CheckState.Fix("Enable Mafalda AI in Settings → Notification access")
             },
             "Overlay bubble" to run {
                 if (Settings.canDrawOverlays(context)) CheckState.Ok
@@ -129,7 +129,7 @@ fun DoctorScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text("Jarvis Doctor", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+            Text("Mafalda Doctor", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
             TextButton(onClick = { refresh++ }) { Text("Re-run") }
         }
 

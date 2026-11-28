@@ -84,7 +84,7 @@ class PickOnScreenActivity : ComponentActivity() {
         PickResultBus.result.value = null
         val svc = JarvisAccessibilityService.INSTANCE
         if (svc == null) {
-            android.widget.Toast.makeText(this, "Enable JARVIS in Settings → Accessibility first", android.widget.Toast.LENGTH_LONG).show()
+            android.widget.Toast.makeText(this, "Enable Mafalda AI in Settings → Accessibility first", android.widget.Toast.LENGTH_LONG).show()
             finish()
             return
         }
@@ -209,7 +209,7 @@ private fun PickScreen(
                             if (probe?.text != null) append("\nText: \"${probe!!.text}\"")
                             if (probe?.desc != null) append("\nDesc: \"${probe!!.desc}\"")
                             if (probe?.viewId != null) append("\nId: ${probe!!.viewId}")
-                            if (probe == null) append("\n\nNo element data here (the app hides its controls) - JARVIS will tap this exact point, which works in every app.")
+                            if (probe == null) append("\n\nNo element data here (the app hides its controls) - Mafalda AI will tap this exact point, which works in every app.")
                         },
                         style = MaterialTheme.typography.bodySmall,
                     )

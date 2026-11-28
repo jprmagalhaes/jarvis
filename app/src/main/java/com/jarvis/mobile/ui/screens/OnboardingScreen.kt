@@ -92,7 +92,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
 
         when (step) {
             0 -> {
-                Text("Meet JARVIS", style = MaterialTheme.typography.displaySmall)
+                Text("Meet Mafalda AI", style = MaterialTheme.typography.displaySmall)
                 Spacer(Modifier.height(12.dp))
                 Text(
                     "A local AI agent that lives on your phone and operates it for you: it reads the current screen, plans the actions needed, performs them, verifies the result and reports honestly.\n\nEverything runs on-device by default. No cloud AI. No accounts. No telemetry.",
@@ -175,7 +175,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                 Text("Permissions", style = MaterialTheme.typography.displaySmall)
                 Spacer(Modifier.height(12.dp))
                 SectionCard("Accessibility (required)") {
-                    Text("Lets JARVIS read the screen as structured text and perform taps/typing for you.", style = MaterialTheme.typography.bodyMedium)
+                    Text("Lets Mafalda AI read the screen as structured text and perform taps/typing for you.", style = MaterialTheme.typography.bodyMedium)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         StatusChip(if (a11y) "Enabled" else "Disabled", if (a11y) com.jarvis.mobile.ui.components.ChipState.OK else com.jarvis.mobile.ui.components.ChipState.BAD)
                         if (!a11y) {
@@ -184,7 +184,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                     }
                     if (!a11y) {
                         Text(
-                            "On Android 13+ sideloaded apps can show the toggle as blocked: open App Info → ⋮ → Allow restricted settings, then enable JARVIS again.",
+                            "On Android 13+ sideloaded apps can show the toggle as blocked: open App Info → ⋮ → Allow restricted settings, then enable Mafalda AI again.",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -216,7 +216,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                 Text("Test screen reading", style = MaterialTheme.typography.displaySmall)
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "JARVIS reads screens through Android Accessibility. Press the button - I will read THIS screen and tell you what I see.",
+                    "Mafalda AI reads screens through Android Accessibility. Press the button - I will read THIS screen and tell you what I see.",
                     style = MaterialTheme.typography.bodyLarge,
                 )
                 Spacer(Modifier.height(14.dp))

@@ -47,11 +47,11 @@ object RiskClassifier {
     }
 
     fun whyConfirmation(spec: ToolSpec, risk: Risk, args: JsonObject): String = when {
-        risk == Risk.HIGH -> "This action can spend money, change accounts or share sensitive data inside a sensitive app. JARVIS always asks before high-risk actions."
-        spec.name == "type_text" -> "JARVIS is about to enter text on your behalf. Confirm the exact content and destination."
-        spec.name in setOf("control_wifi", "control_bluetooth", "control_brightness", "control_volume") -> "JARVIS is about to change a device setting."
-        spec.name in setOf("share_file", "share_content") -> "JARVIS is about to share content through another app."
-        spec.name == "paste_text" -> "JARVIS is about to paste clipboard content into a field."
-        else -> "JARVIS is about to perform: ${spec.name}."
+        risk == Risk.HIGH -> "This action can spend money, change accounts or share sensitive data inside a sensitive app. Mafalda AI always asks before high-risk actions."
+        spec.name == "type_text" -> "Mafalda AI is about to enter text on your behalf. Confirm the exact content and destination."
+        spec.name in setOf("control_wifi", "control_bluetooth", "control_brightness", "control_volume") -> "Mafalda AI is about to change a device setting."
+        spec.name in setOf("share_file", "share_content") -> "Mafalda AI is about to share content through another app."
+        spec.name == "paste_text" -> "Mafalda AI is about to paste clipboard content into a field."
+        else -> "Mafalda AI is about to perform: ${spec.name}."
     }
 }

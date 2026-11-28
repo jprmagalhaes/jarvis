@@ -202,7 +202,7 @@ fun SkillsScreen(openTab: (String) -> Unit) {
                         val a11yOn = com.jarvis.mobile.accessibility.JarvisAccessibilityService.CONNECTED.value
                         if (!a11yOn) {
                             Text(
-                                "⚠ Enable JARVIS in Settings → Accessibility first - recording needs it.",
+                                "⚠ Enable Mafalda AI in Settings → Accessibility first - recording needs it.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Danger,
                             )

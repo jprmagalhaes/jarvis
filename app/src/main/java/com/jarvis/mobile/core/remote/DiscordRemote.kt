@@ -68,7 +68,7 @@ object DiscordRemote {
     /** Send a test message from the Settings screen; surfaces the reply as text. */
     suspend fun verify(token: String, channelId: String): Result<String> =
         kotlinx.coroutines.withContext(Dispatchers.IO) {
-            send(token, channelId, "JARVIS connected - task results will land in this channel.")
+            send(token, channelId, "Mafalda AI connected - task results will land in this channel.")
                 .map { id -> if (id.isNotBlank()) "Test message delivered (id $id)" else "Test message delivered" }
         }
 
@@ -145,7 +145,7 @@ object DiscordRemote {
                         val t = container.vault.discordBotToken
                         val c = runCatching { container.settings.discordChannelId.first() }.getOrDefault("")
                         if (t.isNotBlank() && c.isNotBlank()) {
-                            send(t, c, "**JARVIS** $verdict\n$body")
+                            send(t, c, "**Mafalda AI** $verdict\n$body")
                         }
                     }
                     lastReportedStatus = st.status

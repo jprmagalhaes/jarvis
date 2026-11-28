@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  JARVIS v2.0 emblem: the agent graph.
+  Mafalda AI emblem: the agent graph in its independent coral/lilac palette.
   A glowing core (the engine), an attention ring, and three orbital nodes
   (observe / decide / act) connected to the core - the agent loop as a mark.
   Drawn inside the 66dp adaptive-icon safe zone (viewport 108, center 54,54).
@@ -15,19 +15,19 @@
     <!-- spokes: core -> orbital nodes -->
     <path
         android:pathData="M54,54 L31,37.5"
-        android:strokeColor="#2FE6C8"
+        android:strokeColor="#FF7A9A"
         android:strokeAlpha="0.55"
         android:strokeWidth="2.2"
         android:strokeLineCap="round" />
     <path
         android:pathData="M54,54 L77,41"
-        android:strokeColor="#9B8CFF"
+        android:strokeColor="#C8A8FF"
         android:strokeAlpha="0.55"
         android:strokeWidth="2.2"
         android:strokeLineCap="round" />
     <path
         android:pathData="M54,54 L47,76.5"
-        android:strokeColor="#7DE8E0"
+        android:strokeColor="#FFC0CB"
         android:strokeAlpha="0.55"
         android:strokeWidth="2.2"
         android:strokeLineCap="round" />
@@ -40,7 +40,7 @@
 
     <path
         android:pathData="M54,41.5 A12.5,12.5 0 1,0 54.01,41.5 Z"
-        android:strokeColor="#2FE6C8"
+        android:strokeColor="#FF7A9A"
         android:strokeAlpha="0.9"
         android:strokeWidth="3"
         android:trimPathStart="0.08"
@@ -55,21 +55,21 @@
             <gradient
                 android:type="radial"
                 android:centerX="54" android:centerY="54" android:gradientRadius="7"
-                android:startColor="#A9FFF1"
-                android:endColor="#0FA390" />
+                android:startColor="#FFF0F6"
+                android:endColor="#D83B72" />
         </aapt:attr>
     </path>
 
     <!-- orbital nodes: observe / decide / act -->
     <path
         android:pathData="M31,33.6 a3.9,3.9 0 1,0 0.01,0 Z"
-        android:fillColor="#2FE6C8" />
+        android:fillColor="#FF7A9A" />
     <path
         android:pathData="M77,37.1 a3.9,3.9 0 1,0 0.01,0 Z"
-        android:fillColor="#9B8CFF" />
+        android:fillColor="#C8A8FF" />
     <path
         android:pathData="M47,72.6 a3.9,3.9 0 1,0 0.01,0 Z"
-        android:fillColor="#7DE8E0" />
+        android:fillColor="#FFC0CB" />
 
     <!-- pulse dot on the arc (activity) -->
     <path

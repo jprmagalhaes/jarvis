@@ -340,7 +340,7 @@ fun ApiDrawerSheet() {
                 )
             } else {
                 Text(
-                    "Off - JARVIS uses the on-device local model.",
+                    "Off - Mafalda AI uses the on-device local model.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -100,7 +100,7 @@ class OpenAppTool : Tool(
 
 class CloseAppTool : Tool(
     ToolSpec(
-        "close_app", "Leave the current app and return to the home screen. Note: Android does not permit force-stopping other apps; JARVIS navigates away instead.",
+        "close_app", "Leave the current app and return to the home screen. Note: Android does not permit force-stopping other apps; Mafalda AI navigates away instead.",
         listOf(com.jarvis.mobile.core.tools.ParamSpec("app", "string", false, "app name (optional; informational)")),
         com.jarvis.mobile.core.tools.Risk.LOW,
     ),

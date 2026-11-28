@@ -157,7 +157,7 @@ object TelegramRemote {
         if (boundChatId == 0L) {
             boundChatId = chatId
             runCatching { JarvisApp.instance.container.settings.setTelegramChatId(chatId.toString()) }
-            send(chatId, "JARVIS remote control bound to this chat. Send any text to run a task on the phone, or /status, /stop.")
+            send(chatId, "Mafalda AI remote control bound to this chat. Send any text to run a task on the phone, or /status, /stop.")
             return
         }
         if (chatId != boundChatId) {

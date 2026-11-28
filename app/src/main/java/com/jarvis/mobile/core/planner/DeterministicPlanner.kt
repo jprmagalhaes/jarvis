@@ -99,7 +99,7 @@ object DeterministicPlanner {
             val activeId = mm.activeId()
             if (activeId != null || mm.isLoading()) {
                 return "Your model ($activeId) is set but not loaded into memory right now - it unloads after " +
-                    "being idle or when the app restarts, and JARVIS is reloading it automatically. " +
+                    "being idle or when the app restarts, and Mafalda AI is reloading it automatically. " +
                     "You can also activate it from the Models tab. Meanwhile: $capabilities"
             }
             val hasFile = mm.importedFiles().isNotEmpty() ||

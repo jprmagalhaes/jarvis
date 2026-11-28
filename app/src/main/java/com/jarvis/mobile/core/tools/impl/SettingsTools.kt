@@ -40,7 +40,7 @@ class ControlBrightnessTool : Tool(
             runCatching { context.startActivity(i) }
             return ToolResult(
                 com.jarvis.mobile.core.tools.ToolStatus.REQUIRES_CONFIRMATION,
-                "JARVIS needs the \"Modify system settings\" permission once. Grant it in the screen I opened, then ask me again.",
+                "Mafalda AI needs the \"Modify system settings\" permission once. Grant it in the screen I opened, then ask me again.",
                 Verification.COULD_NOT_VERIFY,
                 recoveryHint = "user-grants-write-settings",
             )
@@ -185,7 +185,7 @@ class ControlBluetoothTool : Tool(
             if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.BLUETOOTH_CONNECT) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                 return ToolResult(
                     com.jarvis.mobile.core.tools.ToolStatus.REQUIRES_CONFIRMATION,
-                    "Grant the Nearby devices (Bluetooth) permission to JARVIS first.",
+                    "Grant the Nearby devices (Bluetooth) permission to Mafalda AI first.",
                     Verification.COULD_NOT_VERIFY,
                     recoveryHint = "grant-bluetooth-permission",
                 )

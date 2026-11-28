@@ -49,7 +49,7 @@ class OverlayService : androidx.lifecycle.LifecycleService() {
     private fun startAsForeground() {
         val notif = androidx.core.app.NotificationCompat.Builder(this, JarvisApp.CH_AGENT)
             .setSmallIcon(com.jarvis.mobile.R.drawable.ic_tile_orb)
-            .setContentText("Jarvis bubble active")
+            .setContentText("Mafalda bubble active")
             .setOngoing(true)
             .build()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -126,7 +126,7 @@ class OverlayService : androidx.lifecycle.LifecycleService() {
             setPadding(dp(14), dp(14), dp(14), dp(14))
         }
         val input = EditText(ctx).apply {
-            hint = "Ask Jarvis…"
+            hint = "Ask Mafalda…"
             setTextColor(0xFFEAF4F2.toInt())
             setHintTextColor(0xFF5A6B78.toInt())
             background = GradientDrawable().apply {

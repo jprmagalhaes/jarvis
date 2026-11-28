@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "JARVIS"
+rootProject.name = "MafaldaAI"
 include(":app")

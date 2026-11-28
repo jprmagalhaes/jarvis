@@ -72,7 +72,7 @@ fun RecordStartDialog(
             Column {
                 if (!a11yConnected) {
                     Text(
-                        "⚠ JARVIS is not enabled in Settings → Accessibility - recording cannot capture anything until it is.",
+                        "⚠ Mafalda AI is not enabled in Settings → Accessibility - recording cannot capture anything until it is.",
                         style = MaterialTheme.typography.bodySmall,
                         color = Danger,
                     )

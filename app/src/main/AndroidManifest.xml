@@ -151,7 +151,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="jarvis_agent_task_execution" />
+                android:value="mafalda_agent_task_execution" />
         </service>
 
         <service
@@ -160,7 +160,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="jarvis_floating_quick_access" />
+                android:value="mafalda_floating_quick_access" />
         </service>
 
         <service
