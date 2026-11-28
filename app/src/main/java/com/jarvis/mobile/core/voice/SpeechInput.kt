@@ -56,7 +56,9 @@ class SpeechInput(private val context: Context, settings: SettingsRepository? = 
         SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
     }.getOrDefault(false)
 
-    fun start() {
+    fun start() = startRecognition(true)
+
+    private fun startRecognition(useLanguage: Boolean) {
         if (!available()) {
             _events.tryEmit(VoiceEvent.Error(-1, "Speech recognition is not available on this device."))
             return
@@ -66,8 +68,7 @@ class SpeechInput(private val context: Context, settings: SettingsRepository? = 
         recognizer = sr
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, languageTag)
+            if (useLanguage) putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
@@ -83,6 +84,13 @@ class SpeechInput(private val context: Context, settings: SettingsRepository? = 
             override fun onEndOfSpeech() {}
             override fun onError(error: Int) {
                 _listening.value = false
+                if (recognizer !== sr) return
+                if (useLanguage && (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE)) {
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        if (recognizer === sr) startRecognition(false)
+                    }
+                    return
+                }
                 val msg = when (error) {
                     SpeechRecognizer.ERROR_NO_MATCH -> "I didn't catch that. Try again."
                     SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "No speech detected."
