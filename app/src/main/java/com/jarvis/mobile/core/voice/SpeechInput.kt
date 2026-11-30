@@ -56,15 +56,17 @@ class SpeechInput(private val context: Context, settings: SettingsRepository? = 
         SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
     }.getOrDefault(false)
 
-    fun start() = startRecognition(true)
+    fun start() = startRecognition(true, onDeviceOnly(), 0)
 
-    private fun startRecognition(useLanguage: Boolean) {
+    private fun startRecognition(useLanguage: Boolean, offline: Boolean, retry: Int) {
         if (!available()) {
             _events.tryEmit(VoiceEvent.Error(-1, "Speech recognition is not available on this device."))
             return
         }
         stop()
-        val sr = SpeechRecognizer.createSpeechRecognizer(context)
+        val sr = if (offline && android.os.Build.VERSION.SDK_INT >= 31) {
+            SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+        } else SpeechRecognizer.createSpeechRecognizer(context)
         recognizer = sr
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -85,9 +87,9 @@ class SpeechInput(private val context: Context, settings: SettingsRepository? = 
             override fun onError(error: Int) {
                 _listening.value = false
                 if (recognizer !== sr) return
-                if (useLanguage && (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE)) {
+                if (retry < 2 && (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE || error == 11)) {
                     android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        if (recognizer === sr) startRecognition(false)
+                        if (recognizer === sr) startRecognition(retry == 0 && error == 11, false, retry + 1)
                     }
                     return
                 }
@@ -95,6 +97,7 @@ class SpeechInput(private val context: Context, settings: SettingsRepository? = 
                     SpeechRecognizer.ERROR_NO_MATCH -> "I didn't catch that. Try again."
                     SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "No speech detected."
                     SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Microphone permission is required."
+                    11 -> "Speech service disconnected. Please try again."
                     SpeechRecognizer.ERROR_NETWORK -> "Network recognition failed (no offline recognizer available)."
                     else -> "Speech error $error"
                 }
